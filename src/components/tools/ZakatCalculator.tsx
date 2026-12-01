@@ -96,7 +96,7 @@ export default function ZakatCalculator() {
   };
 
   const handleCopySummary = () => {
-    const summary = `🕌 WitrQuran Zakat Calculation Summary:\n` +
+    const summary = `WitrQuran Zakat Calculation Summary:\n` +
       `Currency: ${currentCurr.code} (${currentCurr.symbol})\n` +
       `Nisab Standard: ${nisabStandard.toUpperCase()} (${currentCurr.symbol}${formatNumber(nisabThreshold)})\n` +
       `Total Gross Assets: ${currentCurr.symbol}${formatNumber(totalAssets)}\n` +
@@ -123,7 +123,7 @@ export default function ZakatCalculator() {
       <div className={styles.topRow}>
         <div className={styles.currencySelector}>
           <label htmlFor="currencySelect" className={styles.label}>
-            <span>💱 Currency:</span>
+            <span>Currency:</span>
           </label>
           <select
             id="currencySelect"
@@ -148,7 +148,7 @@ export default function ZakatCalculator() {
               onClick={() => setNisabStandard('silver')}
               title="Silver standard (595g) is recommended by major scholars"
             >
-              🪙 Silver (595g) · {currentCurr.symbol}{formatNumber(silverNisabValue)}
+              Silver (595g) · {currentCurr.symbol}{formatNumber(silverNisabValue)}
             </button>
             <button
               type="button"
@@ -156,7 +156,7 @@ export default function ZakatCalculator() {
               onClick={() => setNisabStandard('gold')}
               title="Gold standard (85g)"
             >
-              👑 Gold (85g) · {currentCurr.symbol}{formatNumber(goldNisabValue)}
+              Gold (85g) · {currentCurr.symbol}{formatNumber(goldNisabValue)}
             </button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function ZakatCalculator() {
       <div className={styles.progressSection}>
         <div className={styles.progressHeader}>
           <span className={styles.progressTitle}>
-            {isEligible ? '🎉 Nisab Threshold Met!' : '📊 Wealth vs. Nisab Threshold'}
+            {isEligible ? 'Nisab Threshold Met' : 'Wealth vs. Nisab Threshold'}
           </span>
           <span className={styles.progressPercentage}>
             {nisabProgress}% of Nisab ({currentCurr.symbol}{formatNumber(netWealth)} / {currentCurr.symbol}{formatNumber(nisabThreshold)})
@@ -370,7 +370,13 @@ export default function ZakatCalculator() {
 
           {/* Educational Note Box */}
           <div className={styles.guidanceBox}>
-            <span className={styles.guidanceIcon}>💡</span>
+            <span className={styles.guidanceIcon} aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </span>
             <p className={styles.guidanceText}>
               <strong>Fiqh Note on Liabilities:</strong> Long-term mortgage balances or multi-year auto financing totals are not deducted in their entirety. Only the immediate overdue installment or current month's housing liability qualifies for deduction under standard Islamic jurisprudence.
             </p>
@@ -439,10 +445,28 @@ export default function ZakatCalculator() {
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>{copied ? '✓ Copied Breakdown!' : '📋 Copy Breakdown'}</span>
+          <span className={styles.btnContent}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {copied ? (
+                <polyline points="20 6 9 17 4 12" />
+              ) : (
+                <>
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </>
+              )}
+            </svg>
+            {copied ? 'Copied Breakdown' : 'Copy Breakdown'}
+          </span>
         </button>
         <button type="button" onClick={handleReset} className={styles.resetBtn}>
-          🔄 Clear All Values
+          <span className={styles.btnContent}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            Clear All Values
+          </span>
         </button>
       </div>
     </div>

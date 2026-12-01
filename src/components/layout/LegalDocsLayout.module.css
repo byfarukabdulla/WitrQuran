@@ -20,9 +20,8 @@
 }
 
 .hero {
-  padding: 5rem 0;
-  border-bottom: 1px solid var(--border);
-  background: radial-gradient(circle at top center, rgba(217, 119, 113, 0.05) 0%, transparent 60%);
+  padding: 4rem 0;
+  background: transparent;
 }
 
 .heroContainer {
@@ -105,7 +104,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  border-left: 1px solid var(--border);
 }
 
 .navLink {
@@ -115,8 +113,6 @@
   font-size: 0.95rem;
   transition: all 0.2s ease;
   position: relative;
-  left: -1px;
-  border-left: 2px solid transparent;
 }
 
 .navLink:hover {
@@ -202,12 +198,9 @@
 
 /* Styled Callout Boxes */
 .content .callout {
-  padding: 1.5rem;
-  background-color: var(--surface);
-  border-left: 4px solid var(--highlight);
-  border-radius: 8px;
-  margin: 2rem 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 0;
+  background-color: transparent;
+  margin: 1.5rem 0;
 }
 
 .content .callout p:last-child {
@@ -216,10 +209,7 @@
 
 /* Dividers */
 .content hr {
-  border: 0;
-  height: 1px;
-  background: var(--border);
-  margin: 3rem 0;
+  display: none;
 }
 
 .scrollTopBtn {

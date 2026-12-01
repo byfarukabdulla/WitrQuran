@@ -49,15 +49,8 @@
 
 /* Global Block-Card & Tactile UI Utilities */
 .block-card {
-  background: var(--surface-card);
-  border: 2px solid var(--border-neo);
-  box-shadow: 6px 6px 0 var(--shadow-neo);
+  background: transparent;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.block-card:hover {
-  box-shadow: 3px 3px 0 var(--shadow-neo);
-  transform: translate(3px, 3px);
 }
 
 .btn-primary {
@@ -117,6 +110,7 @@
 .divider {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
   max-width: 260px;
   margin: 0 auto 1.25rem;
@@ -124,10 +118,7 @@
 
 .divider::before,
 .divider::after {
-  content: "";
-  background: var(--border-neo);
-  flex: 1;
-  height: 2px;
+  display: none;
 }
 
 html {
@@ -161,7 +152,6 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
   min-height: 100vh;
-  padding-bottom: 90px;
 }
 
 a {

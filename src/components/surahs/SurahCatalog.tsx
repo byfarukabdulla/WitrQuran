@@ -1,39 +1,54 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import styles from '../../styles/surahs.module.css';
 import SurahGridCard from '../ui/SurahGridCard';
 import surahsData from '../../data/surahs.json';
 import type { Surah } from '../../types/surah';
 
+const PAGE_SIZE = 20;
+
 export default function SurahCatalog() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState<'all' | 'makki' | 'madani' | 'popular'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'makki' | 'madani'>('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const surahs = surahsData as Surah[];
 
-  const popularIds = [1, 2, 3, 4, 5, 10, 18, 36, 55, 67, 112, 113, 114];
-
-  const filteredSurahs = surahs.filter((surah) => {
-    // Filter by category
-    if (activeFilter === 'makki' && surah.revelationType?.toLowerCase() !== 'meccan') {
-      return false;
-    }
-    if (activeFilter === 'madani' && surah.revelationType?.toLowerCase() !== 'medinan') {
-      return false;
-    }
-    if (activeFilter === 'popular' && !popularIds.includes(surah.id)) {
-      return false;
-    }
-
-    // Filter by search query
+  const filteredSurahs = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
-    if (!query) return true;
-    return (
-      surah.englishName.toLowerCase().includes(query) ||
-      surah.arabicName.includes(query) ||
-      surah.transliteration.toLowerCase().includes(query) ||
-      surah.id.toString() === query
-    );
-  });
+    return surahs.filter((surah) => {
+      if (activeFilter === 'makki' && surah.revelationType?.toLowerCase() !== 'meccan') {
+        return false;
+      }
+      if (activeFilter === 'madani' && surah.revelationType?.toLowerCase() !== 'medinan') {
+        return false;
+      }
+
+      if (!query) return true;
+      return (
+        surah.englishName.toLowerCase().includes(query) ||
+        surah.arabicName.includes(query) ||
+        surah.transliteration.toLowerCase().includes(query) ||
+        surah.id.toString() === query
+      );
+    });
+  }, [surahs, activeFilter, searchQuery]);
+
+  const visibleSurahs = useMemo(
+    () => filteredSurahs.slice(0, visibleCount),
+    [filteredSurahs, visibleCount]
+  );
+
+  const remainingCount = filteredSurahs.length - visibleSurahs.length;
+
+  const handleFilterChange = (filter: 'all' | 'makki' | 'madani') => {
+    setActiveFilter(filter);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   return (
     <div className={styles.pageWrapper}>
@@ -62,12 +77,12 @@ export default function SurahCatalog() {
               placeholder="Search Surah by name, number, or Arabic..."
               className={styles.searchInput}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
             />
             {searchQuery && (
               <button
                 className={styles.clearBtn}
-                onClick={() => setSearchQuery('')}
+                onClick={() => handleSearchChange('')}
                 aria-label="Clear search"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -78,29 +93,23 @@ export default function SurahCatalog() {
             )}
           </div>
 
-          {/* Filter Pills */}
+          {/* Filter Buttons */}
           <div className={styles.filterPills}>
             <button
               className={`${styles.filterPill} ${activeFilter === 'all' ? styles.activeFilterPill : ''}`}
-              onClick={() => setActiveFilter('all')}
+              onClick={() => handleFilterChange('all')}
             >
               All Surahs (114)
             </button>
             <button
-              className={`${styles.filterPill} ${activeFilter === 'popular' ? styles.activeFilterPill : ''}`}
-              onClick={() => setActiveFilter('popular')}
-            >
-              Popular
-            </button>
-            <button
               className={`${styles.filterPill} ${activeFilter === 'makki' ? styles.activeFilterPill : ''}`}
-              onClick={() => setActiveFilter('makki')}
+              onClick={() => handleFilterChange('makki')}
             >
               Makki
             </button>
             <button
               className={`${styles.filterPill} ${activeFilter === 'madani' ? styles.activeFilterPill : ''}`}
-              onClick={() => setActiveFilter('madani')}
+              onClick={() => handleFilterChange('madani')}
             >
               Madani
             </button>
@@ -112,11 +121,11 @@ export default function SurahCatalog() {
       <section className={styles.contentSection}>
         <div className="container">
           <div className={styles.resultsInfo}>
-            <span>Showing <strong>{filteredSurahs.length}</strong> of 114 Surahs</span>
+            <span>Showing <strong>{visibleSurahs.length}</strong> of {filteredSurahs.length} Surahs</span>
           </div>
 
           <div className={styles.grid}>
-            {filteredSurahs.map((surah) => (
+            {visibleSurahs.map((surah) => (
               <SurahGridCard
                 key={surah.id}
                 id={surah.id}
@@ -126,14 +135,26 @@ export default function SurahCatalog() {
             ))}
           </div>
 
+          {remainingCount > 0 && (
+            <div className={styles.loadMoreWrapper}>
+              <button
+                type="button"
+                className={styles.loadMoreBtn}
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+              >
+                <span>Show More ({Math.min(PAGE_SIZE, remainingCount)} of {remainingCount} left)</span>
+              </button>
+            </div>
+          )}
+
           {filteredSurahs.length === 0 && (
             <div className={styles.noResults}>
               <p>No Surahs found matching your filter</p>
               <button
                 className={styles.resetBtn}
                 onClick={() => {
-                  setSearchQuery('');
-                  setActiveFilter('all');
+                  handleSearchChange('');
+                  handleFilterChange('all');
                 }}
               >
                 Reset Filters

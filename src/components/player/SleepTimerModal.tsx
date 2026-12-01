@@ -3,6 +3,7 @@
 import React from 'react';
 import styles from './SleepTimerModal.module.css';
 import { usePlayer } from '@/context/PlayerContext';
+import Dock, { type DockItemData } from '../animations/Dock';
 
 interface SleepTimerModalProps {
   isOpen: boolean;
@@ -130,30 +131,56 @@ export default function SleepTimerModal({ isOpen, onClose }: SleepTimerModalProp
           </button>
         </div>
 
-        {/* Presets Grid */}
-        <div className={styles.presetsGrid}>
-          {presets.map((preset) => {
-            let isActive = false;
-            if (preset.minutes && sleepTimerRemaining !== null) {
-              isActive = Math.abs(sleepTimerRemaining - preset.minutes * 60) < 5;
-            }
-
-            return (
-              <button
-                key={preset.label}
-                className={`${styles.presetPill} ${isActive ? styles.activePill : ''}`}
-                onClick={() => {
-                  if (preset.isEnd) {
-                    setSleepTimerEndOfSurah();
-                  } else if (preset.minutes) {
-                    setSleepTimer(preset.minutes);
-                  }
-                }}
-              >
-                <span className={styles.presetLabel}>{preset.label}</span>
-              </button>
-            );
-          })}
+        {/* Presets Dock */}
+        <div className={styles.dockContainer}>
+          <Dock
+            theme="dark"
+            baseItemSize={44}
+            magnification={64}
+            panelHeight={60}
+            gap={8}
+            roundness={0}
+            accentColor="#10b981"
+            badgeColor="#10b981"
+            style={{
+              '--dock-panel': 'rgba(6, 29, 39, 0.85)',
+              '--dock-panel-edge': 'rgba(56, 148, 172, 0.35)',
+              '--dock-tile': 'linear-gradient(180deg, #0b3345 0%, #051b26 100%)',
+              '--dock-tile-edge': 'rgba(56, 148, 172, 0.35)',
+              '--dock-dot': '#34d399',
+              '--dock-label': '#061d27',
+              '--dock-label-ink': '#ffffff',
+              '--dock-separator': 'rgba(56, 148, 172, 0.3)',
+            }}
+            items={[
+              ...presets.slice(0, 5).map((preset): DockItemData => {
+                const isActive =
+                  preset.minutes !== undefined &&
+                  sleepTimerRemaining !== null &&
+                  Math.abs(sleepTimerRemaining - preset.minutes * 60) < 5;
+                return {
+                  icon: (
+                    <span className={`${styles.dockTimeGlyph} ${isActive ? styles.dockTimeGlyphActive : ''}`}>
+                      {preset.minutes}m
+                    </span>
+                  ),
+                  label: preset.label,
+                  active: isActive,
+                  onClick: () => preset.minutes && setSleepTimer(preset.minutes),
+                };
+              }),
+              { separator: true },
+              {
+                icon: (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                ),
+                label: 'End of Surah',
+                onClick: () => setSleepTimerEndOfSurah(),
+              },
+            ]}
+          />
         </div>
 
         {/* Turn Off Button if active */}

@@ -3,7 +3,7 @@
 # 🕌 WitrQuran
 
 <a href="https://witrquran.vercel.app">
-  <img src="https://raw.githubusercontent.com/witrfaruk/WitrQuran/main/public/logo.png" width="90" height="90" alt="WitrQuran Logo" />
+  <img src="https://raw.githubusercontent.com/byfarukabdulla/WitrQuran/main/public/logo.png" width="90" height="90" alt="WitrQuran Logo" />
 </a>
 
 <br/>
@@ -96,7 +96,7 @@ Follow these simple steps to run WitrQuran locally on your machine:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/witrfaruk/WitrQuran.git
+git clone https://github.com/byfarukabdulla/WitrQuran.git
 cd WitrQuran
 ```
 
@@ -172,5 +172,5 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for complete det
 
 <div align="center">
   <br/>
-  <sub>Handcrafted with devotion by <a href="https://witrfaruk.vercel.app/social">Faruk</a> for the global Muslim Ummah.</sub>
+  <sub>Dedicated as a Waqf property for the global Muslim Ummah · <a href="https://byfarukabdulla.vercel.app">Website</a></sub>
 </div>

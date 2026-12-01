@@ -29,13 +29,80 @@ const CITIES: CityPreset[] = [
   { name: 'Paris', country: 'France', lat: 48.8566, lng: 2.3522, timezone: 1 },
 ];
 
-const PRAYER_ICONS: Record<string, string> = {
-  fajr: '🌄',
-  sunrise: '🌅',
-  dhuhr: '☀️',
-  asr: '🌤️',
-  maghrib: '🌇',
-  isha: '🌌',
+const renderPrayerIcon = (id: string) => {
+  const props = {
+    width: 22,
+    height: 22,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.9,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+  };
+  switch (id) {
+    case 'fajr':
+      return (
+        <svg {...props}>
+          <path d="M17 18a5 5 0 0 0-10 0" />
+          <line x1="12" y1="9" x2="12" y2="2" />
+          <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
+          <line x1="1" y1="18" x2="23" y2="18" />
+          <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
+        </svg>
+      );
+    case 'sunrise':
+      return (
+        <svg {...props}>
+          <path d="M12 2v5" />
+          <path d="M5.2 6.8l2.8 2.8" />
+          <path d="M18.8 6.8L16 9.6" />
+          <path d="M2 18h20" />
+          <path d="M7 18a5 5 0 0 1 10 0" />
+        </svg>
+      );
+    case 'dhuhr':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="M4.93 4.93l1.41 1.41" />
+          <path d="M17.66 17.66l1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="M6.34 17.66l-1.41 1.41" />
+          <path d="M19.07 4.93l-1.41 1.41" />
+        </svg>
+      );
+    case 'asr':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v2" />
+          <path d="M3 12h2" />
+          <path d="M19 12h2" />
+          <path d="M5.6 5.6l1.4 1.4" />
+          <path d="M17 17l1.4 1.4" />
+        </svg>
+      );
+    case 'maghrib':
+      return (
+        <svg {...props}>
+          <path d="M17 18a5 5 0 0 0-10 0" />
+          <line x1="12" y1="2" x2="12" y2="9" />
+          <polyline points="8 6 12 10 16 6" />
+          <line x1="1" y1="18" x2="23" y2="18" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...props}>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      );
+  }
 };
 
 const PRAYER_COLORS: Record<string, string> = {
@@ -259,7 +326,7 @@ export default function PrayerTimes() {
             className={styles.selectInput}
           >
             {customLat !== null && (
-              <option value="custom">📍 {customName || 'Custom Location'}</option>
+              <option value="custom">{customName || 'Custom Location'}</option>
             )}
             {CITIES.map((c, idx) => (
               <option key={c.name} value={idx}>
@@ -283,7 +350,12 @@ export default function PrayerTimes() {
         </div>
 
         <div className={styles.liveClockBadge}>
-          <span className={styles.clockIcon}>🕒</span>
+          <span className={styles.clockIcon} aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </span>
           <span className={styles.clockText}>
             {now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
           </span>
@@ -351,7 +423,7 @@ export default function PrayerTimes() {
               }}
             >
               <div className={styles.cardTopRow}>
-                <span className={styles.prayerIcon}>{PRAYER_ICONS[prayer.id]}</span>
+                <span className={styles.prayerIcon}>{renderPrayerIcon(prayer.id)}</span>
                 {prayer.id === 'sunrise' && <span className={styles.eventBadge}>Event</span>}
               </div>
               <span className={styles.prayerNameEn}>{prayer.nameEn}</span>
@@ -366,7 +438,13 @@ export default function PrayerTimes() {
       {lastThirdInfo && (
         <div className={styles.tahajjudCard}>
           <div className={styles.tahajjudLeft}>
-            <span className={styles.tahajjudIcon}>🌌</span>
+            <span className={styles.tahajjudIcon} aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                <path d="M17 4v3" />
+                <path d="M15.5 5.5h3" />
+              </svg>
+            </span>
             <div>
               <h4 className={styles.tahajjudTitle}>Last Third of the Night (Qiyam al-Layl &amp; Tahajjud)</h4>
               <p className={styles.tahajjudSub}>The most spiritually blessed hour for accepted Du'a &amp; Istighfar.</p>
@@ -383,7 +461,7 @@ export default function PrayerTimes() {
       <div className={styles.settingsBar}>
         <div className={styles.settingItem}>
           <label htmlFor="methodSelect" className={styles.settingLabel}>
-            <span>📐 Calculation Method:</span>
+            <span>Calculation Method</span>
           </label>
           <select
             id="methodSelect"
@@ -400,7 +478,7 @@ export default function PrayerTimes() {
 
         <div className={styles.settingItem}>
           <label htmlFor="asrSelect" className={styles.settingLabel}>
-            <span>⚖️ Asr Juristic Shadow:</span>
+            <span>Asr Juristic Shadow</span>
           </label>
           <select
             id="asrSelect"

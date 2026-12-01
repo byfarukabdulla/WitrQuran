@@ -157,6 +157,35 @@
   width: 100%;
 }
 
+.loadMoreWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.loadMoreBtn {
+  background: rgba(8, 36, 49, 0.85);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--border-neo);
+  box-shadow: 4px 4px 0 var(--shadow-neo);
+  padding: 0.8rem 1.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.loadMoreBtn:hover {
+  background: var(--surface-card-hover);
+  border-color: var(--emerald);
+  color: var(--emerald-bright);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow-neo);
+}
+
 .noResults {
   text-align: center;
   padding: 4rem 1.5rem;

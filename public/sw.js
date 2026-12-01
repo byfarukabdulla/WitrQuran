@@ -1,18 +1,47 @@
-const CACHE_NAME = 'witrquran-cache-v1';
+const STATIC_CACHE = 'witrquran-static-v2';
 
-self.addEventListener('install', (event) => {
-  // Skip waiting to ensure the new service worker takes over immediately
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  // Claim clients so the service worker controls all open pages
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== STATIC_CACHE)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (event) => {
-  // For now, keep it lightweight and pass through everything to network.
-  // This satisfies the PWA installability requirements without risking
-  // stale audio/api caches or bloating device storage.
-  event.respondWith(fetch(event.request));
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isImmutableAsset =
+    url.pathname.startsWith('/_astro/') ||
+    url.pathname.startsWith('/fonts/') ||
+    url.pathname.startsWith('/popular-surahs/') ||
+    url.pathname === '/logo.png';
+
+  if (isImmutableAsset) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then((cache) =>
+        cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((response) => {
+            if (response && response.status === 200) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+  }
 });

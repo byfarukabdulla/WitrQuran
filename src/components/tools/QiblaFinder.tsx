@@ -147,7 +147,7 @@ export default function QiblaFinder() {
             className={styles.selectInput}
           >
             {customLat !== null && (
-              <option value="custom">📍 {customLocationName || 'Custom Location'}</option>
+              <option value="custom">{customLocationName || 'Custom Location'}</option>
             )}
             {CITIES.map((c, i) => (
               <option key={c.name} value={i}>
@@ -171,7 +171,13 @@ export default function QiblaFinder() {
         </div>
 
         <div className={styles.kaabaCoordBadge}>
-          <span className={styles.kaabaBadgeIcon}>🕋</span>
+          <span className={styles.kaabaBadgeIcon} aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </span>
           <span>Kaaba: 21.4225° N, 39.8262° E</span>
         </div>
       </div>
@@ -230,7 +236,10 @@ export default function QiblaFinder() {
             >
               <div className={styles.kaabaPointer}>
                 <div className={styles.kaabaIconBox}>
-                  <span style={{ fontSize: '16px', lineHeight: 1 }}>🕋</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" fill="#111827" />
+                    <line x1="4" y1="9" x2="20" y2="9" />
+                  </svg>
                 </div>
                 <div className={styles.needleLine} />
               </div>
@@ -245,15 +254,15 @@ export default function QiblaFinder() {
           <div className={styles.compassStatusNotice}>
             {isAligned ? (
               <span className={styles.alignedBadge}>
-                ✨ Perfectly Aligned with the Holy Kaaba!
+                Aligned with the Holy Kaaba
               </span>
             ) : deviceHeading !== null ? (
               <span className={styles.headingBadge}>
-                📱 Phone Heading: {deviceHeading}° · Rotate until needle points straight up (0°)
+                Phone Heading: {deviceHeading}° · Rotate until needle points straight up (0°)
               </span>
             ) : (
               <p className={styles.compassInstruction}>
-                🧭 Angle measured clockwise from True North (0°). Point your phone or physical compass toward North to align with the golden Kaaba pointer.
+                Angle measured clockwise from True North (0°). Point your phone or physical compass toward North to align with the golden Kaaba pointer.
               </p>
             )}
           </div>
@@ -275,7 +284,15 @@ export default function QiblaFinder() {
           <div className={styles.secondaryStatsGrid}>
             <div className={styles.subStatItem}>
               <div className={styles.subStatHeader}>
-                <span className={styles.subStatIcon}>📏</span>
+                <span className={styles.subStatIcon} aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 6H3" />
+                    <path d="M10 12H3" />
+                    <path d="M10 18H3" />
+                    <circle cx="17" cy="15" r="3" />
+                    <path d="m21 19-1.9-1.9" />
+                  </svg>
+                </span>
                 <span className={styles.subStatLabel}>Distance to Makkah</span>
               </div>
               <span className={styles.subStatValue}>{distanceKm.toLocaleString()} km</span>
@@ -284,7 +301,12 @@ export default function QiblaFinder() {
 
             <div className={styles.subStatItem}>
               <div className={styles.subStatHeader}>
-                <span className={styles.subStatIcon}>🧭</span>
+                <span className={styles.subStatIcon} aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                </span>
                 <span className={styles.subStatLabel}>Cardinal Direction</span>
               </div>
               <span className={styles.subStatValue}>{cardinalDirection}</span>
@@ -293,7 +315,13 @@ export default function QiblaFinder() {
 
             <div className={styles.subStatItem}>
               <div className={styles.subStatHeader}>
-                <span className={styles.subStatIcon}>🌐</span>
+                <span className={styles.subStatIcon} aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
                 <span className={styles.subStatLabel}>Your Latitude</span>
               </div>
               <span className={styles.subStatValue}>{activeLocation.lat.toFixed(4)}°</span>
@@ -302,7 +330,12 @@ export default function QiblaFinder() {
 
             <div className={styles.subStatItem}>
               <div className={styles.subStatHeader}>
-                <span className={styles.subStatIcon}>📍</span>
+                <span className={styles.subStatIcon} aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
                 <span className={styles.subStatLabel}>Your Longitude</span>
               </div>
               <span className={styles.subStatValue}>{activeLocation.lng.toFixed(4)}°</span>

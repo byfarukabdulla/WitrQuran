@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import OrnamentDivider from '../../components/ui/OrnamentDivider.astro';
 import styles from '../../styles/tools.module.css';
 
 const tools = [
@@ -176,21 +177,33 @@ const jsonLd = [
             <div class={styles.cardHeaderRow}>
               <div class={`${styles.iconWrapper} ${styles[tool.gradientClass]}`}>
                 {tool.iconType === 'currency' && (
-                  <span style="font-size: 1.5rem; font-weight: 900;">💰</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0" />
+                    <path d="M12 6.5v11" />
+                  </svg>
                 )}
                 {tool.iconType === 'clock' && (
-                  <span style="font-size: 1.5rem; font-weight: 900;">🕌</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
                 )}
                 {tool.iconType === 'compass' && (
-                  <span style="font-size: 1.5rem; font-weight: 900;">🧭</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+                  </svg>
                 )}
                 {tool.iconType === 'calendar' && (
-                  <span style="font-size: 1.5rem; font-weight: 900;">🌙</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
+                    <line x1="16" y1="2.5" x2="16" y2="6.5" />
+                    <line x1="8" y1="2.5" x2="8" y2="6.5" />
+                    <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" />
+                    <path d="M13.5 12.5a3 3 0 1 0 2.5 4.6 2.6 2.6 0 0 1-2.5-4.6Z" />
+                  </svg>
                 )}
-              </div>
-              <div class={styles.tagGroup}>
-                <span class={styles.badgePill}>{tool.badge}</span>
-                <span class={styles.tagPill}>{tool.tag}</span>
               </div>
             </div>
 
@@ -208,6 +221,8 @@ const jsonLd = [
       ))}
     </div>
 
+    <OrnamentDivider margin="2.5rem auto 3rem" />
+
     {/* Information showcase section */}
     <section class={styles.infoSection}>
       <h2 class={styles.infoTitle}>Engineered for Precision &amp; Spiritual Clarity</h2>
@@ -217,19 +232,33 @@ const jsonLd = [
 
       <div class={styles.featuresGrid}>
         <div class={styles.featureItem}>
-          <span class={styles.featureIcon}>⚡</span>
+          <span class={styles.featureIcon}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </span>
           <h3 class={styles.featureHeading}>Real-Time Client Calculation</h3>
           <p class={styles.featureText}>Instantaneous mathematical and astronomical algorithms that execute client-side with zero latency or server delays.</p>
         </div>
 
         <div class={styles.featureItem}>
-          <span class={styles.featureIcon}>🛡️</span>
+          <span class={styles.featureIcon}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </span>
           <h3 class={styles.featureHeading}>100% Privacy Focused</h3>
           <p class={styles.featureText}>Zero tracking, no mandatory accounts, and no data stored on external servers. Your financial calculations remain completely confidential.</p>
         </div>
 
         <div class={styles.featureItem}>
-          <span class={styles.featureIcon}>📖</span>
+          <span class={styles.featureIcon}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </span>
           <h3 class={styles.featureHeading}>Authentic Fiqh References</h3>
           <p class={styles.featureText}>Every utility integrates recognized Islamic jurisprudence conventions, Umm al-Qura lunar rules, and verified Nisab standards.</p>
         </div>
@@ -239,7 +268,6 @@ const jsonLd = [
     {/* Comprehensive 900-1000 Word Scholarly & Astronomical Guide */}
     <article class={styles.articleSection}>
       <header class={styles.articleHeader}>
-        <div class={styles.articleBadge}>📚 Scholarly &amp; Astronomical Reference Guide</div>
         <h2 class={styles.articleMainTitle}>The Science of Islamic Worship: Astronomy, Mathematics, and Fiqh Calculations</h2>
         <div class={styles.articleMeta}>
           <span><strong>Author:</strong> WitrQuran Research Team</span>

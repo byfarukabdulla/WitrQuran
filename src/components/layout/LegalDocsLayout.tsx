@@ -85,8 +85,7 @@ export default function LegalDocsLayout({
             <h1 className={styles.title}>{title}</h1>
             <p className={styles.description}>{description}</p>
             <div className={styles.metaData}>
-              <span className={styles.badge}>Last Updated: {lastUpdated}</span>
-              <span className={styles.badge}>{readingTime} Read</span>
+              <span>Last Updated: {lastUpdated} · {readingTime} Read</span>
             </div>
           </div>
         </div>

@@ -276,9 +276,74 @@
 }
 
 .volumeControl {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.volumePopover {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  right: 0;
+  z-index: 1010;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(4, 24, 34, 0.96);
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75), 0 0 24px rgba(16, 185, 129, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #e2e8f0;
+  animation: volumePopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes volumePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.volumePopoverTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.volumeMutePill {
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.volumeMutePill:hover {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--emerald-bright);
+}
+
+.volumeMutedPill {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
 }
 
 .volumeSlider {

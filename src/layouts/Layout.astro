@@ -108,25 +108,10 @@ const jsonLd = [
     url: 'https://witrquran.vercel.app',
     logo: 'https://witrquran.vercel.app/logo.png',
     sameAs: [
-      'https://github.com/witrfaruk/WitrQuran',
-      'https://witrfaruk.com',
-      'https://x.com/witrfaruk',
-      'https://www.linkedin.com/in/witrfaruk',
-      'https://www.instagram.com/witrfaruk'
+      'https://github.com/byfarukabdulla/WitrQuran',
+      'https://byfarukabdulla.vercel.app',
+      'https://www.linkedin.com/in/byfarukabdulla/',
     ],
-    founder: {
-      '@type': 'Person',
-      name: 'Md Faruk Abdulla',
-      url: 'https://witrfaruk.com',
-      jobTitle: 'Founder & Software Engineer',
-      sameAs: [
-        'https://github.com/witrfaruk',
-        'https://witrfaruk.com',
-        'https://x.com/witrfaruk',
-        'https://www.linkedin.com/in/witrfaruk',
-        'https://www.instagram.com/witrfaruk'
-      ],
-    },
   },
 ];
 ---
@@ -137,7 +122,30 @@ const jsonLd = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#121212" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Canonical Primary Domain Redirect (All alternate/custom domains -> https://witrquran.vercel.app/) -->
+    <script is:inline>
+      (function () {
+        var host = window.location.hostname;
+        if (
+          host &&
+          host !== 'witrquran.vercel.app' &&
+          host !== 'localhost' &&
+          host !== '127.0.0.1' &&
+          host !== '::1' &&
+          !/^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(host)
+        ) {
+          window.location.replace(
+            'https://witrquran.vercel.app' +
+              window.location.pathname +
+              window.location.search +
+              window.location.hash
+          );
+        }
+      })();
+    </script>
 
     <!-- Robots Directives -->
     {noindex ? (
@@ -154,7 +162,7 @@ const jsonLd = [
     <meta name="title" content={pageTitle} />
     <meta name="description" content={description} />
     <meta name="keywords" content="Quran, Listen Quran, Holy Quran, Quran Audio, Islam, Free Quran, WITRQURAN, Surah, Mahmoud Khalil Al-Hussary, Zakat Calculator, Prayer Times, Qibla Finder, Hijri Converter" />
-    <meta name="author" content="Md Faruk Abdulla" />
+    <meta name="author" content="WitrQuran (Waqf Property)" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph / Facebook -->
@@ -170,7 +178,6 @@ const jsonLd = [
     <meta property="twitter:title" content={pageTitle} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
-    <meta name="twitter:creator" content="@witrfaruk" />
 
     <!-- Icons & Manifest -->
     <link rel="icon" href="/favicon.ico" />
@@ -179,7 +186,9 @@ const jsonLd = [
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Audio Preconnections -->
+    <!-- Media & Audio Preconnections -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://server13.mp3quran.net" />
     <link rel="dns-prefetch" href="https://server13.mp3quran.net" />
     <link rel="preconnect" href="https://download.quranicaudio.com" />
@@ -192,8 +201,8 @@ const jsonLd = [
     <ClientRouter />
   </head>
   <body>
-    <PwaRegister client:load />
-    <ScrollToTop client:load />
+    <PwaRegister client:idle />
+    <ScrollToTop client:idle />
     
     <div style="position: relative; z-index: 0; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
       <Navbar client:load transition:persist="navbar" />
@@ -202,11 +211,11 @@ const jsonLd = [
         <slot />
       </main>
       
-      <Footer client:load />
+      <Footer client:visible />
     </div>
 
     <!-- Persistent Global Audio Player -->
-    <GlobalBottomPlayer client:load transition:persist="global-player" />
+    <GlobalBottomPlayer client:idle transition:persist="global-player" />
 
     <!-- Client-side Scripts: Scroll to Top on Refresh & DevTools/Copy Protection -->
     <script is:inline>

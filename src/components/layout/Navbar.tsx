@@ -6,6 +6,7 @@ import SurahDrawer from '../navigation/SurahDrawer';
 export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [currentPath, setCurrentPath] = useState('/');
 
   useEffect(() => {
@@ -37,7 +38,10 @@ export default function Navbar() {
           <div className={styles.leftSection}>
             <button 
               className={styles.mobileMenuBtn}
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => {
+                setHasOpenedDrawer(true);
+                setIsDrawerOpen(true);
+              }}
               aria-label="Open Navigation Drawer"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -69,12 +73,6 @@ export default function Navbar() {
             <a href="/surahs" className={`${styles.navLink} ${isActive('/surahs') ? styles.activeLink : ''}`}>
               Surahs
             </a>
-            <a href="/tools" className={`${styles.navLink} ${isActive('/tools') ? styles.activeLink : ''}`}>
-              Tools
-            </a>
-            <a href="/about" className={`${styles.navLink} ${isActive('/about') ? styles.activeLink : ''}`}>
-              About
-            </a>
           </nav>
 
           {/* Right: Search & Start Listening Button */}
@@ -102,13 +100,17 @@ export default function Navbar() {
       </header>
 
       {/* Interactive Search Modal */}
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      {isSearchOpen && (
+        <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      )}
 
       {/* Mobile Drawer */}
-      <SurahDrawer 
-        isOpen={isDrawerOpen} 
-        onClose={() => setIsDrawerOpen(false)} 
-      />
+      {hasOpenedDrawer && (
+        <SurahDrawer 
+          isOpen={isDrawerOpen} 
+          onClose={() => setIsDrawerOpen(false)} 
+        />
+      )}
     </>
   );
 }

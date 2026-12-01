@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from './GlobalBottomPlayer.module.css';
 import { usePlayer } from '@/context/PlayerContext';
 import { initPlayer } from '@/stores/playerStore';
 import PlaybackSpeedModal from './PlaybackSpeedModal';
 import SleepTimerModal from './SleepTimerModal';
+import SloshGauge from '../animations/SloshGauge';
 
 export default function GlobalBottomPlayer() {
   const {
@@ -30,10 +31,37 @@ export default function GlobalBottomPlayer() {
 
   const [isSpeedModalOpen, setIsSpeedModalOpen] = useState(false);
   const [isTimerModalOpen, setIsTimerModalOpen] = useState(false);
+  const [isVolumeOpen, setIsVolumeOpen] = useState(false);
+  const volumeControlRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     initPlayer();
   }, []);
+
+  useEffect(() => {
+    if (!isVolumeOpen) return undefined;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (volumeControlRef.current && !volumeControlRef.current.contains(e.target as Node)) {
+        setIsVolumeOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsVolumeOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVolumeOpen]);
+
+  useEffect(() => {
+    document.body.style.paddingBottom = currentSurah && isPlayerVisible ? '90px' : '0px';
+    return () => {
+      document.body.style.paddingBottom = '0px';
+    };
+  }, [currentSurah, isPlayerVisible]);
 
   if (!currentSurah || !isPlayerVisible) return null;
 
@@ -225,12 +253,48 @@ export default function GlobalBottomPlayer() {
             </button>
 
             {/* Volume Control */}
-            <div className={styles.volumeControl}>
+            <div className={styles.volumeControl} ref={volumeControlRef}>
+              {isVolumeOpen && (
+                <div className={styles.volumePopover} role="dialog" aria-label="Volume control">
+                  <span className={styles.volumePopoverTitle}>Volume</span>
+                  <SloshGauge
+                    value={isMuted ? 0 : Math.round(volume * 100)}
+                    onChange={(pct) => {
+                      const next = pct / 100;
+                      if (isMuted && next > 0) {
+                        toggleMute();
+                      }
+                      setVolume(next);
+                    }}
+                    interactive
+                    showValue
+                    liquidColor="#10b981"
+                    glassColor="#061d27"
+                    width={88}
+                    height={180}
+                    radius={20}
+                    ticks={4}
+                    viscosity={0.15}
+                    tilt={0.45}
+                    splash={0.42}
+                    unit="%"
+                    ariaLabel="Volume"
+                  />
+                  <button
+                    type="button"
+                    className={`${styles.volumeMutePill} ${isMuted || volume === 0 ? styles.volumeMutedPill : ''}`}
+                    onClick={toggleMute}
+                  >
+                    {isMuted || volume === 0 ? 'Unmute' : 'Mute'}
+                  </button>
+                </div>
+              )}
               <button
-                className={styles.controlBtn}
-                onClick={toggleMute}
-                title={isMuted ? 'Unmute' : 'Mute'}
-                aria-label={isMuted ? 'Unmute' : 'Mute'}
+                className={`${styles.controlBtn} ${isVolumeOpen ? styles.activeControlBtn : ''}`}
+                onClick={() => setIsVolumeOpen((prev) => !prev)}
+                title={isMuted ? 'Volume (Muted)' : `Volume: ${Math.round(volume * 100)}%`}
+                aria-label="Volume"
+                aria-expanded={isVolumeOpen}
               >
                 {isMuted || volume === 0 ? (
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -252,7 +316,12 @@ export default function GlobalBottomPlayer() {
                 max="1"
                 step="0.01"
                 value={isMuted ? 0 : volume}
-                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                onPointerDown={() => setIsVolumeOpen(true)}
+                onChange={(e) => {
+                  const next = parseFloat(e.target.value);
+                  if (isMuted && next > 0) toggleMute();
+                  setVolume(next);
+                }}
                 className={styles.volumeSlider}
                 aria-label="Volume slider"
               />

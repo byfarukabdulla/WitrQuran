@@ -1,23 +1,9 @@
 .prayerCard {
-  background: linear-gradient(145deg, rgba(6, 28, 38, 0.95) 0%, rgba(3, 16, 24, 0.98) 100%);
-  border: 2px solid var(--border-neo);
-  box-shadow: 4px 4px 0 var(--shadow-neo);
-  border-radius: 16px;
-  padding: 2.25rem;
+  background: transparent;
+  padding: 0;
   margin-bottom: 3.5rem;
   color: #f8fafc;
   position: relative;
-  overflow: hidden;
-}
-
-.prayerCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #10b981, #34d399, #06b6d4, #10b981);
 }
 
 .topControls {
@@ -25,27 +11,26 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 0.85rem;
+  padding-bottom: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .locationGroup {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
 .selectInput {
-  background: #020c12;
-  border: 1.5px solid var(--border-neo);
+  background: rgba(4, 18, 26, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.2);
   color: #ffffff;
-  padding: 0.65rem 1.1rem;
-  border-radius: 8px;
+  padding: 0.6rem 0.95rem;
+  border-radius: 10px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   outline: none;
   transition: all 0.2s ease;
@@ -53,20 +38,21 @@
 
 .selectInput:focus {
   border-color: var(--emerald-bright);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
 }
 
 .geoBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1.5px solid var(--emerald);
+  gap: 0.45rem;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
   color: var(--emerald-bright);
-  padding: 0.65rem 1.15rem;
-  border-radius: 8px;
-  font-weight: 800;
-  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -80,12 +66,12 @@
 .liveClockBadge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  background: rgba(2, 12, 18, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.5rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
+  gap: 0.5rem;
+  background: rgba(6, 28, 38, 0.72);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  padding: 0.6rem 1.05rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
 }
 
 .clockIcon {
@@ -171,9 +157,11 @@
 
 /* Next Prayer Hero Banner */
 .nextPrayerBanner {
-  background: linear-gradient(135deg, rgba(6, 36, 48, 0.98) 0%, rgba(2, 14, 20, 0.98) 100%);
-  border: 2px solid var(--emerald);
-  border-radius: 14px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.14), transparent 55%),
+    linear-gradient(135deg, rgba(8, 34, 46, 0.9) 0%, rgba(3, 16, 24, 0.95) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 16px;
   padding: 2rem 2.25rem;
   margin-bottom: 2rem;
   display: flex;
@@ -181,9 +169,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
   position: relative;
-  overflow: hidden;
 }
 
 .nextPrayerInfo {
@@ -244,10 +231,10 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 0.35rem;
-  background: rgba(2, 10, 15, 0.65);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  padding: 1rem 1.5rem;
+  background: rgba(2, 12, 18, 0.55);
+  border: 1px solid rgba(16, 185, 129, 0.2);
   border-radius: 12px;
+  padding: 0.95rem 1.4rem;
 }
 
 .countdownLabel {
@@ -276,15 +263,16 @@
 }
 
 .prayerBox {
-  background: rgba(2, 12, 18, 0.8);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 1.5rem 1rem;
+  background: rgba(4, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.9rem 1rem 1.45rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.65rem;
   text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
@@ -309,29 +297,28 @@
 }
 
 .prayerBox:hover {
-  border-color: rgba(16, 185, 129, 0.4);
-  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.35);
 }
 
 .prayerBoxActive {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.25) 0%, rgba(2, 14, 20, 0.98) 100%) !important;
-  border-color: var(--emerald-bright) !important;
-  box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
-  transform: translateY(-4px);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(2, 14, 20, 0.96) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.65) !important;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
 }
 
 .prayerBoxActive::after {
   content: 'CURRENT';
   position: absolute;
-  top: 6px;
-  right: 6px;
-  font-size: 0.6rem;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.58rem;
   font-weight: 800;
   color: #03141d;
   background: var(--emerald-bright);
-  padding: 0.15rem 0.4rem;
-  border-radius: 3px;
-  letter-spacing: 0.04em;
+  padding: 0.12rem 0.55rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
 }
 
 .prayerIcon {
@@ -362,10 +349,10 @@
 
 /* Tahajjud Callout */
 .tahajjudCard {
-  background: rgba(2, 12, 18, 0.75);
-  border: 1.5px solid rgba(129, 140, 248, 0.3);
-  border-radius: 12px;
-  padding: 1.25rem 1.75rem;
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.35) 0%, rgba(7, 22, 34, 0.78) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
   display: flex;
   justify-content: space-between;
@@ -425,22 +412,30 @@
 
 /* Settings Bar */
 .settingsBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  background: rgba(2, 12, 18, 0.65);
-  padding: 1.15rem 1.5rem;
-  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  background: rgba(6, 26, 36, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .settingsBar {
+    grid-template-columns: 1fr;
+  }
 }
 
 .settingItem {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.settingItem .selectInput {
+  width: 100%;
 }
 
 .settingLabel {
@@ -459,8 +454,26 @@
 
 @media (max-width: 600px) {
   .prayerCard {
-    padding: 1.25rem 1rem;
-    border-radius: 12px;
+    padding: 0;
+  }
+
+  .locationGroup,
+  .liveClockBadge {
+    width: 100%;
+  }
+
+  .locationGroup .selectInput,
+  .geoBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .liveClockBadge {
+    justify-content: center;
+  }
+
+  .nextPrayerBanner {
+    padding: 1.35rem 1.25rem;
   }
 
   .prayersGrid {

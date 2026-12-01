@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import QiblaFinder from '../../components/tools/QiblaFinder';
+import OrnamentDivider from '../../components/ui/OrnamentDivider.astro';
 import styles from '../../styles/legal.module.css';
 
 const jsonLd = [
@@ -108,6 +109,8 @@ const jsonLd = [
 
     {/* Interactive React Qibla Finder Widget */}
     <QiblaFinder client:load />
+
+    <OrnamentDivider />
 
     {/* 900+ Words Deep-Dive Educational Guide */}
     <article class={styles.content}>

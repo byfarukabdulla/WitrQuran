@@ -5,4 +5,9 @@ import react from '@astrojs/react';
 export default defineConfig({
   integrations: [react()],
   site: 'https://witrquran.vercel.app',
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
 });

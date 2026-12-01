@@ -33,20 +33,79 @@ interface IslamicHoliday {
   arName: string;
   hijriDate: string;
   description: string;
-  icon: string;
+  iconType: 'crescent' | 'compass' | 'star' | 'book' | 'kaaba' | 'calendar';
 }
 
 const KEY_HOLIDAYS: IslamicHoliday[] = [
-  { name: 'Islamic New Year', arName: 'رأس السنة الهجرية', hijriDate: '1 Muharram', description: 'Beginning of the new Hijri lunar calendar year.', icon: '🌙' },
-  { name: 'Day of Ashura', arName: 'يوم عاشوراء', hijriDate: '10 Muharram', description: 'Day Musa (AS) and Bani Israel were saved from Pharaoh.', icon: '🌊' },
-  { name: 'Mawlid an-Nabi', arName: 'المولد النبوي', hijriDate: "12 Rabi' al-Awwal", description: 'Commemoration of the birth of Prophet Muhammad ﷺ.', icon: '✨' },
-  { name: 'Isra & Mi\'raj', arName: 'الإسراء والمعراج', hijriDate: '27 Rajab', description: 'The miraculous night journey and heavenly ascension.', icon: '🌌' },
-  { name: '1st Day of Ramadan', arName: 'أول رمضان', hijriDate: '1 Ramadan', description: 'Beginning of the sacred month of fasting and revelation.', icon: '📖' },
-  { name: 'Laylat al-Qadr', arName: 'ليلة القدر', hijriDate: '27 Ramadan (odd nights)', description: 'The Night of Decree, better than a thousand months.', icon: '⭐' },
-  { name: 'Eid al-Fitr', arName: 'عيد الفطر', hijriDate: '1 Shawwal', description: 'Celebration marking the conclusion of Ramadan fasting.', icon: '🎉' },
-  { name: 'Day of Arafah', arName: 'يوم عرفة', hijriDate: '9 Dhul-Hijjah', description: 'The greatest day of Hajj; expiation for two years of sins.', icon: '🕋' },
-  { name: 'Eid al-Adha', arName: 'عيد الأضحى', hijriDate: '10 Dhul-Hijjah', description: 'Feast of Sacrifice commemorating Ibrahim (AS).', icon: '🐑' },
+  { name: 'Islamic New Year', arName: 'رأس السنة الهجرية', hijriDate: '1 Muharram', description: 'Beginning of the new Hijri lunar calendar year.', iconType: 'crescent' },
+  { name: 'Day of Ashura', arName: 'يوم عاشوراء', hijriDate: '10 Muharram', description: 'Day Musa (AS) and Bani Israel were saved from Pharaoh.', iconType: 'compass' },
+  { name: 'Mawlid an-Nabi', arName: 'المولد النبوي', hijriDate: "12 Rabi' al-Awwal", description: 'Commemoration of the birth of Prophet Muhammad ﷺ.', iconType: 'star' },
+  { name: 'Isra & Mi\'raj', arName: 'الإسراء والمعراج', hijriDate: '27 Rajab', description: 'The miraculous night journey and heavenly ascension.', iconType: 'crescent' },
+  { name: '1st Day of Ramadan', arName: 'أول رمضان', hijriDate: '1 Ramadan', description: 'Beginning of the sacred month of fasting and revelation.', iconType: 'book' },
+  { name: 'Laylat al-Qadr', arName: 'ليلة القدر', hijriDate: '27 Ramadan (odd nights)', description: 'The Night of Decree, better than a thousand months.', iconType: 'star' },
+  { name: 'Eid al-Fitr', arName: 'عيد الفطر', hijriDate: '1 Shawwal', description: 'Celebration marking the conclusion of Ramadan fasting.', iconType: 'calendar' },
+  { name: 'Day of Arafah', arName: 'يوم عرفة', hijriDate: '9 Dhul-Hijjah', description: 'The greatest day of Hajj; expiation for two years of sins.', iconType: 'kaaba' },
+  { name: 'Eid al-Adha', arName: 'عيد الأضحى', hijriDate: '10 Dhul-Hijjah', description: 'Feast of Sacrifice commemorating Ibrahim (AS).', iconType: 'kaaba' },
 ];
+
+const renderHolidayIcon = (iconType: IslamicHoliday['iconType']) => {
+  const props = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.9,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+  };
+  switch (iconType) {
+    case 'crescent':
+      return (
+        <svg {...props}>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg {...props}>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      );
+    case 'book':
+      return (
+        <svg {...props}>
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+      );
+    case 'kaaba':
+      return (
+        <svg {...props}>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+      );
+    case 'compass':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      );
+  }
+};
 
 // Gregorian Date to Julian Day Number
 function gregorianToJD(year: number, month: number, day: number): number {
@@ -199,7 +258,7 @@ export default function HijriConverter() {
             {todayH.hDay} {HIJRI_MONTHS[todayH.hMonth - 1]?.en} {todayH.hYear} <span className={styles.ahBadge}>AH</span>
           </h2>
           <div className={styles.todayGregorianText}>
-            📅 {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+            {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
           </div>
         </div>
 
@@ -209,7 +268,7 @@ export default function HijriConverter() {
           </span>
           {HIJRI_MONTHS[todayH.hMonth - 1]?.isSacred && (
             <span className={styles.sacredBadge}>
-              <span className={styles.sacredIcon}>✨</span> Sacred Month (شهر حرام)
+              Sacred Month (شهر حرام)
             </span>
           )}
         </div>
@@ -223,14 +282,14 @@ export default function HijriConverter() {
             className={`${styles.tabBtn} ${mode === 'g2h' ? styles.tabBtnActive : ''}`}
             onClick={() => setMode('g2h')}
           >
-            Gregorian ➔ Hijri
+            Gregorian to Hijri
           </button>
           <button
             type="button"
             className={`${styles.tabBtn} ${mode === 'h2g' ? styles.tabBtnActive : ''}`}
             onClick={() => setMode('h2g')}
           >
-            Hijri ➔ Gregorian
+            Hijri to Gregorian
           </button>
         </div>
 
@@ -240,7 +299,7 @@ export default function HijriConverter() {
           className={styles.todayShortcutBtn}
           title="Reset to today's date"
         >
-          ⏱️ Reset to Today
+          Reset to Today
         </button>
       </div>
 
@@ -249,7 +308,14 @@ export default function HijriConverter() {
         {/* Left: Input Form */}
         <div className={styles.formBox}>
           <div className={styles.formSectionHeader}>
-            <span className={styles.formIcon}>🗓️</span>
+            <span className={styles.formIcon} aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
             <span className={styles.formTitle}>
               {mode === 'g2h' ? 'Enter Solar (Gregorian) Date' : 'Enter Lunar (Hijri) Date'}
             </span>
@@ -294,7 +360,7 @@ export default function HijriConverter() {
                 >
                   {HIJRI_MONTHS.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.id}. {m.en} ({m.ar}) {m.isSacred ? '⭐' : ''}
+                      {m.id}. {m.en} ({m.ar}){m.isSacred ? ' (Sacred)' : ''}
                     </option>
                   ))}
                 </select>
@@ -319,7 +385,7 @@ export default function HijriConverter() {
           <div className={styles.adjustmentGroup}>
             <div className={styles.adjHeaderRow}>
               <label htmlFor="adjSelect" className={styles.adjLabel}>
-                <span>🌙 Moon Sighting Adjustment:</span>
+                <span>Moon Sighting Adjustment</span>
               </label>
               <span className={styles.adjSub}>For regional lunar discrepancies</span>
             </div>
@@ -349,7 +415,7 @@ export default function HijriConverter() {
                   onClick={handleCopyDate}
                   className={styles.copyBtn}
                 >
-                  {copied ? '✓ Copied!' : '📋 Copy Date'}
+                  {copied ? 'Copied' : 'Copy Date'}
                 </button>
               </div>
 
@@ -366,7 +432,6 @@ export default function HijriConverter() {
 
               {g2hResult.monthObj.isSacred && (
                 <div className={styles.sacredCallout}>
-                  <span className={styles.sacredCalloutIcon}>✨</span>
                   <span>This date falls within one of the <strong>4 Sacred Months (الأشهر الحرم)</strong> in Islam.</span>
                 </div>
               )}
@@ -395,7 +460,7 @@ export default function HijriConverter() {
                   onClick={handleCopyDate}
                   className={styles.copyBtn}
                 >
-                  {copied ? '✓ Copied!' : '📋 Copy Date'}
+                  {copied ? 'Copied' : 'Copy Date'}
                 </button>
               </div>
 
@@ -430,7 +495,7 @@ export default function HijriConverter() {
       {/* Islamic Calendar Key Dates Showcase */}
       <div className={styles.holidaysSection}>
         <div className={styles.holidaysHeader}>
-          <span className={styles.holidaysTitle}>🌟 Key Islamic Calendar Dates & Milestones</span>
+          <span className={styles.holidaysTitle}>Key Islamic Calendar Dates & Milestones</span>
           <span className={styles.holidaysSubtitle}>Reference dates across the 12 lunar months</span>
         </div>
 
@@ -438,7 +503,7 @@ export default function HijriConverter() {
           {KEY_HOLIDAYS.map((holiday) => (
             <div key={holiday.name} className={styles.holidayCard}>
               <div className={styles.holidayTop}>
-                <span className={styles.holidayIcon}>{holiday.icon}</span>
+                <span className={styles.holidayIcon}>{renderHolidayIcon(holiday.iconType)}</span>
                 <span className={styles.holidayDatePill}>{holiday.hijriDate}</span>
               </div>
               <h4 className={styles.holidayNameEn}>{holiday.name}</h4>

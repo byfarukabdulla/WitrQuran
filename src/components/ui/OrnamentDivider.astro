@@ -1,0 +1,90 @@
+---
+interface Props {
+  margin?: string;
+}
+
+const { margin = '3.5rem auto 3rem' } = Astro.props;
+---
+
+<div
+  class="ornament-divider"
+  style={`margin: ${margin}; display: flex; justify-content: center; align-items: center; width: 100%; max-width: 720px; padding: 0 0.5rem;`}
+  aria-hidden="true"
+>
+  <svg
+    viewBox="0 0 800 60"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    style="width: 100%; height: auto; max-height: 46px; overflow: visible; filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.22));"
+  >
+    <defs>
+      <linearGradient id="ornamentGrad" x1="0" y1="30" x2="800" y2="30" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#10b981" stop-opacity="0.7" />
+        <stop offset="30%" stop-color="#34d399" stop-opacity="0.9" />
+        <stop offset="50%" stop-color="#a7f3d0" stop-opacity="1" />
+        <stop offset="70%" stop-color="#34d399" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#10b981" stop-opacity="0.7" />
+      </linearGradient>
+    </defs>
+
+    {/* Left Diamond Finial */}
+    <path d="M4 30 L18 22.5 L31 30 L18 37.5 Z" fill="url(#ornamentGrad)" />
+
+    {/* Left Horizontal Line */}
+    <path
+      d="M31 30 H214"
+      stroke="url(#ornamentGrad)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+
+    {/* Left Flourish Swirl */}
+    <path
+      d="M230 33.5 C224 33.5 220 36.5 221 40 C222 43.5 227 44 230.5 41.5 C235 38 232 31 240 28 C252 23.5 270 29 286 33.5 C312 40.5 344 37.5 352 24.5 C358 14.5 346 7.5 330 9.5 C312 11.8 296 24 316 32.5 C332 39.2 358 34.5 373 22 C384 13 398 15 400 26.5"
+      stroke="url(#ornamentGrad)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    {/* Left Secondary Ribbon Contour */}
+    <path
+      d="M352 24.5 C356 15 344 10.5 330 12.2 C317 13.8 308 21.5 316 28.5"
+      stroke="url(#ornamentGrad)"
+      stroke-width="1.25"
+      stroke-opacity="0.65"
+      stroke-linecap="round"
+    />
+
+    {/* Right Flourish Swirl (Mirrored around X=400) */}
+    <path
+      d="M570 33.5 C576 33.5 580 36.5 579 40 C578 43.5 573 44 569.5 41.5 C565 38 568 31 560 28 C548 23.5 530 29 514 33.5 C488 40.5 456 37.5 448 24.5 C442 14.5 454 7.5 470 9.5 C488 11.8 504 24 484 32.5 C468 39.2 442 34.5 427 22 C416 13 402 15 400 26.5"
+      stroke="url(#ornamentGrad)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    {/* Right Secondary Ribbon Contour */}
+    <path
+      d="M448 24.5 C444 15 456 10.5 470 12.2 C483 13.8 492 21.5 484 28.5"
+      stroke="url(#ornamentGrad)"
+      stroke-width="1.25"
+      stroke-opacity="0.65"
+      stroke-linecap="round"
+    />
+
+    {/* Center 4-Point Star */}
+    <path
+      d="M400 26.5 Q401.5 34.5 409.5 36 Q401.5 37.5 400 45.5 Q398.5 37.5 390.5 36 Q398.5 34.5 400 26.5 Z"
+      fill="#34d399"
+    />
+
+    {/* Right Horizontal Line */}
+    <path
+      d="M586 30 H769"
+      stroke="url(#ornamentGrad)"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+
+    {/* Right Diamond Finial */}
+    <path d="M796 30 L782 22.5 L769 30 L782 37.5 Z" fill="url(#ornamentGrad)" />
+  </svg>
+</div>

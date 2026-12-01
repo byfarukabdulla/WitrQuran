@@ -22,18 +22,14 @@
 }
 
 .contentCard {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 3rem 4rem;
+  background-color: transparent;
+  padding: 0;
   color: var(--primary);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
 }
 
 .tocContainer {
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
 }
 
 .tocTitle {
@@ -114,9 +110,8 @@
 }
 
 .backToTopContainer {
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1rem;
   text-align: center;
 }
 
