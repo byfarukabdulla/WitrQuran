@@ -27,7 +27,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/_astro/') ||
     url.pathname.startsWith('/fonts/') ||
     url.pathname.startsWith('/popular-surahs/') ||
-    url.pathname === '/logo.png';
+    url.pathname === '/logo.png' ||
+    url.pathname === '/logo.webp' ||
+    url.pathname === '/hero-bg.webp';
 
   if (isImmutableAsset) {
     event.respondWith(

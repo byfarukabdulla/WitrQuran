@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import styles from './Navbar.module.css';
-import SearchModal from '../navigation/SearchModal';
-import SurahDrawer from '../navigation/SurahDrawer';
+
+const SearchModal = lazy(() => import('../navigation/SearchModal'));
+const SurahDrawer = lazy(() => import('../navigation/SurahDrawer'));
 
 export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -54,10 +55,11 @@ export default function Navbar() {
             <a href="/" className={styles.brandLink}>
               <div className={styles.logoImageWrapper}>
                 <img
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="WitrQuran Logo"
                   width={42}
                   height={42}
+                  decoding="async"
                   className={styles.brandLogoImg}
                 />
                 <span className={styles.brandTitle}>WitrQuran</span>
@@ -101,15 +103,19 @@ export default function Navbar() {
 
       {/* Interactive Search Modal */}
       {isSearchOpen && (
-        <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        <Suspense fallback={null}>
+          <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        </Suspense>
       )}
 
       {/* Mobile Drawer */}
       {hasOpenedDrawer && (
-        <SurahDrawer 
-          isOpen={isDrawerOpen} 
-          onClose={() => setIsDrawerOpen(false)} 
-        />
+        <Suspense fallback={null}>
+          <SurahDrawer 
+            isOpen={isDrawerOpen} 
+            onClose={() => setIsDrawerOpen(false)} 
+          />
+        </Suspense>
       )}
     </>
   );

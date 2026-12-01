@@ -12,10 +12,12 @@ export default function Footer() {
           <a href="/" className={styles.brandLink}>
             <div className={styles.logoImageWrapper}>
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt="WitrQuran Logo"
                 width={42}
                 height={42}
+                loading="lazy"
+                decoding="async"
                 className={styles.brandLogoImg}
               />
               <span className={styles.brandTitle}>WitrQuran</span>
